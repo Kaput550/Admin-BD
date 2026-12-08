@@ -1,0 +1,30 @@
+﻿[2026-12-08T11:11:46Z] RMAN DUPLICATE completado en 149 segundos (inicio: 2026-12-08T11:09:17Z, fin: 2026-12-08T11:11:46Z). Tamaño en standby: 4.1G (/u02/oradata/ORCLCDB), 1.4G (/u02/fra).
+[2026-12-08T11:12:42Z] Verificación Tramo (b) - Primario V\
+bash: line 9: warning: here-document at line 2 delimited by end-of-file (wanted `EOF')
+
+   DEST_ID DEST_NAME		  STATUS       ERROR
+---------- ---------------------- ------------ ----------------------------------------
+	 1 LOG_ARCHIVE_DEST_1	  VALID
+	 2 LOG_ARCHIVE_DEST_2	  ERROR        ORA-16058: standby database instance is
+					       not mounted
+
+
+[2026-12-08T11:12:42Z] Verificación Tramo (b) - Standby MRP0, LAG, PRACTICAPDB
+bash: line 11: warning: here-document at line 2 delimited by end-of-file (wanted `EOF')
+
+PROCESS   STATUS	SEQUENCE#
+--------- ------------ ----------
+MRP0	  WAIT_FOR_LOG	       11
+
+
+NAME		     VALUE		  TIME_COMPUTED
+-------------------- -------------------- -------------------------
+transport lag				  12/08/2026 11:12:55
+apply lag				  12/08/2026 11:12:55
+
+
+NAME		     OPEN_MODE
+-------------------- ----------
+PRACTICAPDB	     READ ONLY
+
+

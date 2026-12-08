@@ -1,0 +1,34 @@
+﻿[2026-12-08T10:49:24Z] ssh -i "$HOME\.ssh\oci_lab" -o StrictHostKeyChecking=accept-new opc@129.146.108.125 "sudo -u oracle bash /home/oracle/scripts/06_verificar_datos.sh"
+[2026-12-08T10:49:35Z] === Verificación Fase C en nodo1 ===
+
+NAME	  LOG_MODE
+--------- ------------
+ORCLCDB   NOARCHIVELOG
+
+
+Session altered.
+
+
+TABLESPACE_NAME      FILE_NAME							   SIZE_MB
+-------------------- ---------------------------------------------------------- ----------
+TBS_P2_DATOS	     /u02/oradata/ORCLCDB/PRACTICAPDB/tbs_p2_datos01.dbf	       500
+TBS_P2_INDICES	     /u02/oradata/ORCLCDB/PRACTICAPDB/tbs_p2_indices01.dbf	       500
+
+
+TABLA			  FILAS
+-------------------- ----------
+P2_CLIENTES		  40000
+P2_VENTAS		  12000
+P3_PITR_DEMO		     10
+P3_CARGA		      0
+
+
+OWNER																 SEGMENT_NAME		      SEGMENT_TYPE
+-------------------------------------------------------------------------------------------------------------------------------- ---------------------------- ------------------
+TABLESPACE_NAME
+--------------------
+DBA_USER															 P2_IDX_CLIENTES_NOMBRE       INDEX
+TBS_P2_INDICES
+
+
+
