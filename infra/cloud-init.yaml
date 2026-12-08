@@ -1,0 +1,25 @@
+#cloud-config
+# Configuración inicial de nodo para Oracle 19c EE + Data Guard (Equipo H)
+
+hostname: ${hostname}
+fqdn: ${hostname}.localdomain
+preserve_hostname: false
+
+runcmd:
+  # Fijar hostname de forma persistente
+  - hostnamectl set-hostname ${hostname}
+  # Registrar ambos nodos en /etc/hosts si no existen
+  - grep -qE "^${nodo1_ip}[[:space:]]+nodo1" /etc/hosts || echo "${nodo1_ip} nodo1" >> /etc/hosts
+  - grep -qE "^${nodo2_ip}[[:space:]]+nodo2" /etc/hosts || echo "${nodo2_ip} nodo2" >> /etc/hosts
+  # Expandir el sistema de archivos raíz al tamaño completo del boot volume (150 GB)
+  - if [ -x /usr/libexec/oci-growfs ]; then /usr/libexec/oci-growfs -y; fi
+  # Crear directorios base solicitados
+  - mkdir -p /u01 /u02 /u02/oradata /u02/fra /u02/backup /u02/aux
+  # Abrir puertos requeridos en firewalld (offline-cmd evita bloqueos D-Bus durante cloud-init)
+  - firewall-offline-cmd --add-port=1521/tcp || true
+  - firewall-offline-cmd --add-port=3000/tcp || true
+  - firewall-offline-cmd --add-port=9090/tcp || true
+  - firewall-offline-cmd --add-port=9100/tcp || true
+  - firewall-offline-cmd --add-port=9161/tcp || true
+  - systemctl enable --now firewalld || true
+  - systemctl restart firewalld || true

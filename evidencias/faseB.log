@@ -1,0 +1,104 @@
+﻿[2026-12-08T10:35:45Z] ssh -i "$HOME\.ssh\oci_lab" -o StrictHostKeyChecking=accept-new opc@129.146.108.125 "sudo -u oracle bash /home/oracle/scripts/04_verificar.sh"
+[2026-12-08T10:35:56Z] === Verificación en nodo1 ===
+--- /etc/oratab ---
+ORCLCDB:/opt/oracle/product/19c/dbhome_1:N
+--- Estado del Listener ---
+
+LSNRCTL for Linux: Version 19.0.0.0.0 - Production on 08-DEC-2026 10:35:56
+
+Copyright (c) 1991, 2019, Oracle.  All rights reserved.
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=nodo1)(PORT=1521)))
+STATUS of the LISTENER
+------------------------
+Alias                     LISTENER
+Version                   TNSLSNR for Linux: Version 19.0.0.0.0 - Production
+Start Date                08-DEC-2026 10:11:32
+Uptime                    0 days 0 hr. 24 min. 24 sec
+Trace Level               off
+Security                  ON: Local OS Authentication
+SNMP                      OFF
+Listener Parameter File   /opt/oracle/product/19c/dbhome_1/network/admin/listener.ora
+Listener Log File         /opt/oracle/diag/tnslsnr/nodo1/listener/alert/log.xml
+Listening Endpoints Summary...
+  (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=nodo1)(PORT=1521)))
+  (DESCRIPTION=(ADDRESS=(PROTOCOL=ipc)(KEY=EXTPROC1521)))
+Services Summary...
+Service "621dc6474307fc3ae0630a00000acbee" has 1 instance(s).
+  Instance "ORCLCDB", status READY, has 1 handler(s) for this service...
+Service "ORCLCDB" has 1 instance(s).
+  Instance "ORCLCDB", status READY, has 1 handler(s) for this service...
+Service "ORCLCDBXDB" has 1 instance(s).
+  Instance "ORCLCDB", status READY, has 1 handler(s) for this service...
+Service "practicapdb" has 1 instance(s).
+  Instance "ORCLCDB", status READY, has 1 handler(s) for this service...
+The command completed successfully
+--- Estado de la Base de Datos (ORCLCDB) ---
+
+BANNER_FULL
+---------------------------------------------------------------------------
+Oracle Database 19c Enterprise Edition Release 19.0.0.0.0 - Production
+Version 19.3.0.0.0
+
+
+
+NAME		DB_UNIQUE_NAME	   OPEN_MODE	      LOG_MODE	   FLASHBACK_ON
+--------------- ------------------ ------------------ ------------ ------------------
+ORCLCDB 	ORCLCDB 	   READ WRITE	      NOARCHIVELOG NO
+
+
+    CON_ID NAME 	   OPEN_MODE
+---------- --------------- ------------------
+	 2 PDB$SEED	   READ ONLY
+	 3 PRACTICAPDB	   READ WRITE
+
+
+NAME				     TYPE	 VALUE
+------------------------------------ ----------- ------------------------------
+memory_target			     big integer 0
+
+NAME				     TYPE	 VALUE
+------------------------------------ ----------- ------------------------------
+sga_target			     big integer 4G
+
+NAME				     TYPE	 VALUE
+------------------------------------ ----------- ------------------------------
+sga_max_size			     big integer 4G
+
+NAME				     TYPE	 VALUE
+------------------------------------ ----------- ------------------------------
+pga_aggregate_target		     big integer 1G
+
+NAME				     TYPE	 VALUE
+------------------------------------ ----------- ------------------------------
+db_recovery_file_dest		     string	 /u02/fra
+db_recovery_file_dest_size	     big integer 20G
+
+[2026-12-08T10:36:46Z] ssh -i "$HOME\.ssh\oci_lab" -o StrictHostKeyChecking=accept-new opc@129.146.106.153 "sudo -u oracle bash /home/oracle/scripts/04_verificar.sh"
+[2026-12-08T10:36:57Z] === Verificación en nodo2 ===
+--- /etc/oratab ---
+--- Estado del Listener ---
+
+LSNRCTL for Linux: Version 19.0.0.0.0 - Production on 08-DEC-2026 10:36:57
+
+Copyright (c) 1991, 2019, Oracle.  All rights reserved.
+
+Connecting to (DESCRIPTION=(ADDRESS=(PROTOCOL=TCP)(HOST=nodo2)(PORT=1521)))
+STATUS of the LISTENER
+------------------------
+Alias                     LISTENER
+Version                   TNSLSNR for Linux: Version 19.0.0.0.0 - Production
+Start Date                08-DEC-2026 10:12:13
+Uptime                    0 days 0 hr. 24 min. 44 sec
+Trace Level               off
+Security                  ON: Local OS Authentication
+SNMP                      OFF
+Listener Parameter File   /opt/oracle/product/19c/dbhome_1/network/admin/listener.ora
+Listener Log File         /opt/oracle/diag/tnslsnr/nodo2/listener/alert/log.xml
+Listening Endpoints Summary...
+  (DESCRIPTION=(ADDRESS=(PROTOCOL=tcp)(HOST=nodo2)(PORT=1521)))
+  (DESCRIPTION=(ADDRESS=(PROTOCOL=ipc)(KEY=EXTPROC1521)))
+The listener supports no services
+The command completed successfully
+[2026-12-08T10:36:57Z] Nota: En nodo2 solo está instalado el software (sin instancia activa, esperado en standby antes de Fase 1).
+

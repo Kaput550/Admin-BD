@@ -1,0 +1,73 @@
+[2026-12-08T08:06:00Z] ssh -V
+OpenSSH_for_Windows_9.5p2, LibreSSL 3.8.2
+
+[2026-12-08T08:06:00Z] Get-FileHash .\oracle-database-ee-19c-1.0-1.x86_64.rpm -Algorithm SHA256
+C519397AEA7AF9F097CBDE6597783F17964E5D53EA3FD90DA042D4B65D379652
+
+[2026-12-08T08:06:24Z] oci os ns get
+{
+  "data": "axqucs7lpf7v"
+}
+region=us-phoenix-1
+
+[2026-12-08T08:29:26Z] oci resource-manager job create-apply-job (dg-lab-equipo-h, allowed_cidr=177.230.135.94/32)
+APPLY_STATE=SUCCEEDED
+Apply complete! Resources: 7 added, 0 changed, 0 destroyed.
+Outputs:
+nodo1_private_ip = "10.0.0.10"
+nodo1_public_ip = "129.146.108.125"
+nodo2_private_ip = "10.0.0.11"
+nodo2_public_ip = "129.146.106.153"
+ol8_image_used = "Oracle-Linux-8.10-2026.11.20-0"
+
+[2026-12-08T08:50:56Z] ssh opc@129.146.108.125 "hostname; cat /etc/hosts; ls -ld /u01 /u02 /u02/oradata /u02/fra /u02/backup /u02/aux; df -h /; sudo firewall-cmd --list-ports; ping -c 3 10.0.0.11"
+nodo1
+127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4
+::1         localhost localhost.localdomain localhost6 localhost6.localdomain6
+10.0.0.10 nodo1
+10.0.0.11 nodo2
+drwxr-xr-x. 2 root root  6 Dec  8 08:28 /u01
+drwxr-xr-x. 6 root root 57 Dec  8 08:28 /u02
+drwxr-xr-x. 2 root root  6 Dec  8 08:28 /u02/aux
+drwxr-xr-x. 2 root root  6 Dec  8 08:28 /u02/backup
+drwxr-xr-x. 2 root root  6 Dec  8 08:28 /u02/fra
+drwxr-xr-x. 2 root root  6 Dec  8 08:28 /u02/oradata
+Filesystem                  Size  Used Avail Use% Mounted on
+/dev/mapper/ocivolume-root  139G   11G  128G   8% /
+1521/tcp 3000/tcp 9090/tcp 9100/tcp 9161/tcp
+PING 10.0.0.11 (10.0.0.11) 56(84) bytes of data.
+64 bytes from 10.0.0.11: icmp_seq=1 ttl=64 time=0.326 ms
+64 bytes from 10.0.0.11: icmp_seq=2 ttl=64 time=0.287 ms
+64 bytes from 10.0.0.11: icmp_seq=3 ttl=64 time=0.307 ms
+
+--- 10.0.0.11 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2034ms
+rtt min/avg/max/mdev = 0.287/0.306/0.326/0.025 ms
+
+[2026-12-08T08:51:24Z] ssh opc@129.146.106.153 "hostname; cat /etc/hosts; ls -ld /u01 /u02 /u02/oradata /u02/fra /u02/backup /u02/aux; df -h /; sudo firewall-cmd --list-ports; ping -c 3 10.0.0.10"
+nodo2
+127.0.0.1   localhost localhost.localdomain localhost4 localhost4.localdomain4
+::1         localhost localhost.localdomain localhost6 localhost6.localdomain6
+10.0.0.10 nodo1
+10.0.0.11 nodo2
+drwxr-xr-x. 2 root root  6 Dec  8 08:27 /u01
+drwxr-xr-x. 6 root root 57 Dec  8 08:27 /u02
+drwxr-xr-x. 2 root root  6 Dec  8 08:27 /u02/aux
+drwxr-xr-x. 2 root root  6 Dec  8 08:27 /u02/backup
+drwxr-xr-x. 2 root root  6 Dec  8 08:27 /u02/fra
+drwxr-xr-x. 2 root root  6 Dec  8 08:27 /u02/oradata
+Filesystem                  Size  Used Avail Use% Mounted on
+/dev/mapper/ocivolume-root  139G   11G  128G   8% /
+1521/tcp 3000/tcp 9090/tcp 9100/tcp 9161/tcp
+PING 10.0.0.10 (10.0.0.10) 56(84) bytes of data.
+64 bytes from 10.0.0.10: icmp_seq=1 ttl=64 time=0.324 ms
+64 bytes from 10.0.0.10: icmp_seq=2 ttl=64 time=0.253 ms
+64 bytes from 10.0.0.10: icmp_seq=3 ttl=64 time=0.263 ms
+
+--- 10.0.0.10 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2043ms
+rtt min/avg/max/mdev = 0.253/0.280/0.324/0.031 ms
+
+[2026-12-08T08:52:19Z] cloud-init status (ambos nodos)
+nodo1: status: done | 1521/tcp 3000/tcp 9090/tcp 9100/tcp 9161/tcp
+nodo2: status: done | 1521/tcp 3000/tcp 9090/tcp 9100/tcp 9161/tcp

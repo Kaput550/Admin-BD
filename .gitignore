@@ -1,0 +1,17 @@
+# Variables locales con contraseñas y datos de sesión
+env.sh
+scripts/env.sh
+README_ambiente.md
+
+# Paquetes grandes y artefactos binarios / temporales
+*.rpm
+*.zip
+*.tar.gz
+
+# Terraform / OCI locales
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+crash.log
